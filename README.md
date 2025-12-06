@@ -1,22 +1,36 @@
-# DataQL
+![](https://heatbadger.now.sh/github/readme/contributte/dataql/?deprecated=1)
 
-Tiny GraphQL-based library in PHP.
+<p align=center>
+    <a href="https://bit.ly/ctteg"><img src="https://badgen.net/badge/support/gitter/cyan"></a>
+    <a href="https://bit.ly/cttfo"><img src="https://badgen.net/badge/support/forum/yellow"></a>
+    <a href="https://contributte.org/partners.html"><img src="https://badgen.net/badge/sponsor/donations/F96854"></a>
+</p>
 
------
+<p align=center>
+    Website 🚀 <a href="https://contributte.org">contributte.org</a> | Contact 👨🏻‍💻 <a href="https://f3l1x.io">f3l1x.io</a> | Twitter 🐦 <a href="https://twitter.com/contributte">@contributte</a>
+</p>
 
-[![Build Status](https://img.shields.io/travis/dataql/dataql.svg?style=flat-square)](https://travis-ci.org/dataql/dataql)
-[![Code coverage](https://img.shields.io/coveralls/dataql/dataql.svg?style=flat-square)](https://coveralls.io/r/dataql/dataql)
-[![HHVM Status](https://img.shields.io/hhvm/dataql/dataql.svg?style=flat-square)](http://hhvm.h4cc.de/package/dataql/dataql)
-[![Licence](https://img.shields.io/packagist/l/dataql/dataql.svg?style=flat-square)](https://packagist.org/packages/dataql/dataql)
+## Disclaimer
 
-[![Downloads this Month](https://img.shields.io/packagist/dm/dataql/dataql.svg?style=flat-square)](https://packagist.org/packages/dataql/dataql)
-[![Downloads total](https://img.shields.io/packagist/dt/dataql/dataql.svg?style=flat-square)](https://packagist.org/packages/dataql/dataql)
-[![Latest stable](https://img.shields.io/packagist/v/dataql/dataql.svg?style=flat-square)](https://packagist.org/packages/dataql/dataql)
-[![Latest unstable](https://img.shields.io/packagist/vpre/dataql/dataql.svg?style=flat-square)](https://packagist.org/packages/dataql/dataql)
+| :warning: | This project is no longer being maintained.
+|---|---|
 
-## Discussion / Help
+| Composer | [`dataql/dataql`](https://packagist.org/dataql/dataql) |
+|---|------------------------------------------------------------|
+| Version | ![](https://badgen.net/packagist/v/dataql/dataql)      |
+| PHP | ![](https://badgen.net/packagist/php/dataql/dataql)    |
+| License | ![](https://badgen.net/github/license/contributte/dataql)   |
 
-[![Join the chat](https://img.shields.io/gitter/room/contributte/contributte.svg?style=flat-square)](http://bit.ly/ctteg)
+## About
+
+DataQL is a simple concurrent for well designed GraphQL format. Main purpose for this is to provide alternative approach and only API-needed functionality.
+
+Main parts are:
+
+- **Schema** - It defines backend architecture and relations between entities on server side.
+- **Structure** - Parsed input from client side.
+- **Types** - Various list from basic scalar types to objects. It's tiniest part to build whole Schema.
+- **Parser** - Handles raw user input from client side and creates structure.
 
 ## Install
 
@@ -24,8 +38,68 @@ Tiny GraphQL-based library in PHP.
 composer require dataql/dataql
 ```
 
-## Overview
+## Syntax
+
+### Selecting
+```
+photos
+photos{id,filename,created_at,updated_at}
+```
+
+### Limiting
+```
+photos<10>
+photos<20,10>
+```
+
+### Ordering
+```
+photos[>id]
+photos[>created_at,<id]
+```
+
+### Filtering
+```
+photos(id>10)
+photos(id<10)
+photos(id<=10)
+photos(id>=10)
+photos(id=10)
+photos(id!=10)
+photos(id=null)
+photos(id!=null)
+photos(filename%=yoda)
+photos(filename=%yoda)
+photos(filename%=%yoda)
+photos(filename*%=%yoda)
+photos(id=[1,2,3])
+photos(id!=[1,2,3])
+photos(filename="")
+photos(filename!="")
+```
+
+### Full Example
+
+```
+photos(id>1000)<0,10>[>created_at]{filename}
+```
+
+### Nested Queries
+
+```
+photos{filename, author{firstname,surname}}
+photos{filename, category(author=Felix)[>id]{name}}
+```
+
+## Development
+
+This package was maintained by these authors.
+
+<a href="https://github.com/f3l1x">
+  <img width="80" height="80" src="https://avatars2.githubusercontent.com/u/538058?v=3&s=80">
+</a>
 
 -----
 
-Thanks for testing, reporting and contributing.
+Consider to [support](https://contributte.org/partners.html) **contributte** development team.
+Also thank you for using this package.
