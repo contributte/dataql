@@ -15,7 +15,7 @@
 | :warning: | This project is no longer being maintained.
 |---|---|
 
-| Composer | [`dataql/dataql`](https://packagist.org/dataql/dataql) |
+| Composer | [`dataql/dataql`](https://packagist.org/packages/dataql/dataql) |
 |---|------------------------------------------------------------|
 | Version | ![](https://badgen.net/packagist/v/dataql/dataql)      |
 | PHP | ![](https://badgen.net/packagist/php/dataql/dataql)    |
